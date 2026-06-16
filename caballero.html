@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hollow Knight - Crónicas de Hallownest</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=Inter:wght@300;400;500&display=swap');
+
+        :root {
+            --color-alma: #80e5ff;
+            --color-infeccion: #ff9f1a;
+            --color-plata: #94a3b8;
+            --color-vacio: #05070a;
+            /* Fondo esmerilado un poco más denso para contrastar sobre los detalles de la imagen */
+            --bg-esmerilado: rgba(5, 7, 10, 0.91);
+            --borde-sutil: 1px solid rgba(148, 163, 184, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #cbd5e1;
+            
+            /* LA IMAGEN EN TODA LA PÁGINA: Fija, centrada y con una capa oscura global */
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.85)), 
+                        url('OIP.webp') no-repeat center center fixed;
+            background-size: cover;
+            
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* SECCIÓN HERO (AHORA TRANSPARENTE PARA MOSTRAR EL FONDO GLOBAL) */
+        .pantalla-hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            border-bottom: 1px solid rgba(128, 229, 255, 0.15);
+        }
+
+        /* Contenedor del título con marco estilizado */
+        .contenedor-titulo {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px 50px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+            border-radius: 4px;
+        }
+
+        .titulo-principal {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 5rem;
+            color: #fff;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(128, 229, 255, 0.4);
+            margin-bottom: 10px;
+        }
+
+        .subtitulo-hero {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: #e2e8f0;
+            letter-spacing: 4px;
+            max-width: 600px;
+        }
+
+        /* Menú estilo Diario de Cazador */
+        .diario-navegacion {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .diario-navegacion a {
+            font-family: 'Cinzel', serif;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            padding: 10px 0;
+            position: relative;
+            transition: color 0.3s, text-shadow 0.3s;
+            text-shadow: 0 2px 10px #000;
+        }
+
+        .diario-navegacion a::after {
+            content: '❊';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            color: var(--color-alma);
+            transition: transform 0.3s;
+        }
+
+        .diario-navegacion a:hover {
+            color: var(--color-alma);
+            text-shadow: 0 0 10px var(--color-alma);
+        }
+
+        .diario-navegacion a:hover::after {
+            transform: translateX(-50%) scale(1);
+        }
+
+        /* Contenedor de Contenido Asimétrico */
+        .seccion-fluyente {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 40px;
+        }
+
+        .bloque-contenido {
+            display: flex;
+            gap: 60px;
+            margin-bottom: 100px;
+            align-items: center;
+        }
+
+        /* Alternamos la orientación */
+        .bloque-contenido:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .texto-bloque {
+            flex: 1;
+            background: var(--bg-esmerilado);
+            padding: 45px;
+            border-left: 3px solid var(--color-plata);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.9);
+            border-radius: 4px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .bloque-contenido:nth-child(even) .texto-bloque {
+            border-left: none;
+            border-right: 3px solid var(--color-infeccion);
+        }
+
+        .titulo-bloque {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        /* Panteón de Jefes */
+        .panteon-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            width: 100%;
+        }
+
+        .fila-jefe {
+            background: var(--bg-esmerilado);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: var(--borde-sutil);
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 30px;
+            transition: background 0.4s, border-color 0.4s;
+            border-radius: 4px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .fila-jefe:hover {
+            background: rgba(255, 159, 26, 0.05);
+            border-color: var(--color-infeccion);
+        }
+
+        .nombre-jefe {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: #fff;
+            align-self: center;
+        }
+
+        /* Sección de Descenso Vertical */
+        .eje-descenso {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-left: 50px;
+            border-left: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        .nodo-area {
+            position: relative;
+            margin-bottom: 50px;
+            background: var(--bg-esmerilado);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 35px;
+            border: var(--borde-sutil);
+            border-radius: 4px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        .nodo-area::before {
+            content: '⬥';
+            position: absolute;
+            left: -61px;
+            top: 40px;
+            background: #000;
+            color: var(--color-alma);
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border-radius: 50%;
+            border: 1px solid rgba(128, 229, 255, 0.3);
+        }
+
+        .nodo-area h3 {
+            font-family: 'Cinzel', serif;
+            color: #fff;
+            margin-bottom: 12px;
+            font-size: 1.5rem;
+        }
+
+        /* Botón de Retorno Estilo Banco */
+        .banco-retorno {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: #090d16;
+            border: var(--borde-sutil);
+            color: #fff;
+            padding: 14px 22px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            text-decoration: none;
+            letter-spacing: 2px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            transition: all 0.3s;
+            z-index: 1000;
+            border-radius: 4px;
+        }
+
+        .banco-retorno:hover {
+            border-color: var(--color-alma);
+            color: var(--color-alma);
+            box-shadow: 0 0 20px rgba(128, 229, 255, 0.3);
+        }
+
+        @media (max-width: 900px) {
+            .titulo-principal { font-size: 3rem; letter-spacing: 3px; }
+            .diario-navegacion { flex-direction: column; gap: 15px; align-items: center;}
+            .bloque-contenido, .bloque-contenido:nth-child(even) { flex-direction: column; gap: 30px; }
+            .fila-jefe { grid-template-columns: 1fr; gap: 10px; }
+            .eje-descenso { padding-left: 30px; }
+            .nodo-area::before { left: -41px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#inicio" class="banco-retorno">❊ DESPERTAR EN EL BANCO</a>
+
+    <header id="inicio" class="pantalla-hero">
+        <div class="contenedor-titulo">
+            <h1 class="titulo-principal">Hollow Knight</h1>
+            <p class="subtitulo-hero">Las memorias sepultadas de un reino marchito</p>
+        </div>
+        
+        <nav class="diario-navegacion">
+            <a href="#cronica">Crónica</a>
+            <a href="#panteon">Panteón</a>
+            <a href="#artes">Artes Oscuras</a>
+            <a href="#descenso">El Descenso</a>
+        </nav>
+    </header>
+
+    <main class="seccion-fluyente">
+
+        <div id="cronica" class="bloque-contenido">
+            <div class="texto-bloque">
+                <h2 class="titulo-bloque">El Mito Elegíaco</h2>
+                <p style="margin-bottom: 15px;">Bajo el moribundo pueblo de Bocasucia yacen los restos de Hallownest, un vasto reino que prometía mente y gloria eterna a los insectos que cruzaran sus fronteras. Hoy, no es más que una fosa de recuerdos mudos custodiada por cáscaras vacías.</p>
+                <p>Una extraña influencia luminosa comenzó a filtrarse en los sueños de los habitantes, despojándolos de su razón y trocándola por una devoción salvaje teñida de color naranja. El Rey Pálido sacrificó todo para contener esta plaga, dando origen a seres forjados en los confines del Vacío absoluto.</p>
+            </div>
+            <div style="flex: 0.8; opacity: 0.25; font-family: 'Cinzel', serif; font-size: 5rem; text-align: center; color: var(--color-plata); text-shadow: 0 0 15px rgba(255,255,255,0.2);">
+                🖋<br>LORE
+            </div>
+        </div>
+
+        <div id="panteon" style="margin-bottom: 120px;">
+            <h2 class="titulo-bloque" style="text-align: center; margin-bottom: 50px; color: var(--color-infeccion);">Panteón de Amenazas</h2>
+            
+            <div class="panteon-lista">
+                <div class="fila-jefe">
+                    <div class="nombre-jefe">Hornet</div>
+                    <div>La ágil protectora de las ruinas. Armada con una aguja de plata y seda letal, resguarda los secretos de su linaje y pone a prueba el temple de los viajeros intrusos.</div>
+                </div>
+                <div class="fila-jefe">
+                    <div class="nombre-jefe">Señoras de las Mantis</div>
+                    <div>Las orgullosas líderes de la Tribu Mantis. Custodian las puertas profundas del reino mediante una danza de combate perfectamente sincronizada e impecable.</div>
+                </div>
+                <div class="fila-jefe">
+                    <div class="nombre-jefe">El Caballero Hueco</div>
+                    <div>La vasija corrompida que cargó con el peso de la salvación del reino. Encarcelado en el Huevo Negro, espera en agonía a que su destino se cumpla.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="artes" class="bloque-contenido">
+            <div style="flex: 0.8; opacity: 0.25; font-family: 'Cinzel', serif; font-size: 5rem; text-align: center; color: var(--color-alma); text-shadow: 0 0 15px var(--color-alma);">
+                🌀<br>ALMA
+            </div>
+            <div class="texto-bloque">
+                <h2 class="titulo-bloque">Hechizos y Acero</h2>
+                <p style="margin-bottom: 15px;"><strong>Concentración:</strong> Canaliza la esencia vital (Alma) extraída de tus adversarios para remendar las fracturas de tu máscara corporal. Un instante de quietud en medio del caos.</p>
+                <p><strong>Artes del Aguijón:</strong> Técnicas definitivas heredadas de los maestros ermitaños. Cortes cargados que liberan la fuerza pura del metal sobre las corazas enemigas.</p>
+            </div>
+        </div>
+
+        <div id="descenso">
+            <h2 class="titulo-bloque" style="text-align: center; margin-bottom: 60px;">El Mapa del Descenso</h2>
+            
+            <div class="eje-descenso">
+                <div class="nodo-area">
+                    <h3>Senderos Verdes</h3>
+                    <p>Un vergel subterráneo rebosante de lagos ácidos y follaje denso que cubre las antiguas estructuras de piedra del reino.</p>
+                </div>
+                <div class="nodo-area" style="border-color: rgba(56, 189, 248, 0.4);">
+                    <h3>Ciudad de Lágrimas</h3>
+                    <p>La suntuosa capital gótica de Hallownest. Una lluvia perpetua cae desde los techos de piedra, inundando sus desiertas avenidas.</p>
+                </div>
+                <div class="nodo-area" style="border-color: rgba(244, 63, 94, 0.4);">
+                    <h3>Nido Profundo</h3>
+                    <p>Una red de grietas oscuras y claustrofóbicas donde los hilos de seda y las colonias de arañas atrapan a los incautos.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

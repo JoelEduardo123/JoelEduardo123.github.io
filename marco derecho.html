@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marco derecho - Juegos Indie</title>
+  <style>
+    /* Reset básico y fondo animado */
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Contenedor principal que maneja la imagen a pantalla completa */
+    .hero-container {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      /* Aquí se coloca gadeam3.png cubriendo toda la pantalla */
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('gadeam3.png') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    /* Capa de animación de gradiente de respaldo en los bordes o carga */
+    .animated-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(-45deg, #0000ff, #0066ff, #00ccff, #112299);
+      background-size: 400% 400%;
+      animation: gradientAnimation 12s ease infinite;
+      z-index: -1;
+    }
+
+    @keyframes gradientAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Caja de texto estilizada con efecto cristal para máxima legibilidad */
+    .content-box {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 800px;
+      margin: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      letter-spacing: 5px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      background: linear-gradient(45deg, #00ccff, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0px 5px 15px rgba(0, 204, 255, 0.3);
+    }
+
+    hr {
+      width: 60%;
+      border: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #00ccff, transparent);
+      margin: 20px auto;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: #e0e0e0;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    }
+
+    /* Animación de entrada para el contenido */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo animado por debajo de la imagen si esta tiene transparencias o tarda en cargar -->
+  <div class="animated-bg"></div>
+
+  <!-- Contenedor con la imagen gadeam3.png fija a pantalla completa -->
+  <div class="hero-container">
+    
+    <!-- Caja con tus textos centrados y llamativos -->
+    <div class="content-box">
+      <h1>Juegos Indie</h1>
+      <hr>
+      <h2>
+        Los juegos indie son obras creadas por personas o estudios independientes que se encargan de dar vida a grandes ideas sin el respaldo de grandes corporaciones. En esta pagina, te presentare los que, al menos para mi, son de los mejores juegos indie que he jugado.
+      </h2>
+    </div>
+
+  </div>
+
+</body>
+</html>

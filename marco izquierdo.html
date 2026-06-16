@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Marco de la izquierda 3</title>
+    <style>
+        /* Animación suave de colores */
+        @keyframes gradienteElegante {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            /* Nueva paleta: Carbón, Café Oscuro, Gris Ceniza, Café Arena y Gris Platino */
+            background: linear-gradient(-45deg, #1a1a1a, #3e2723, #4f4f4f, #d7ccc8, #757575);
+            background-size: 400% 400%;
+            animation: gradienteElegante 15s ease infinite;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            margin: 0;
+            height: 100vh;
+            overflow-x: hidden;
+            /* Asegura la legibilidad del texto en las fases claras del fondo */
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        /* Cambio de color a un tono Cobre/Dorado al pasar el mouse */
+        a:hover {
+            transform: translateX(10px);
+            color: #d4a373; 
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin: 15px 0;
+            padding: 12px;
+            /* Efecto cristal oscuro para que resalte sobre el fondo gris/café */
+            background: rgba(0, 0, 0, 0.55); 
+            border-left: 4px solid #b5835a; /* Detalle lateral en cobre */
+            border-radius: 4px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        li:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #d4a373;
+        }
+
+        strong {
+            font-size: 1.1em;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #b5835a; /* Subrayado a juego */
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <a href="marco derecho.html" target="principal">
+        Principal
+    </a>
+    <br><br><br>
+ <strong> Juegos: </strong>
+    <ul>
+              <li>
+            <a href="averr.html" target="principal">Expedition 33</a>
+        </li>
+<li>
+            <a href="terratia.html" target="principal">Terraria</a>
+        </li>
+        <li>
+            <a href="caballero.html" target="principal">Hollow Knight</a>
+        </li>
+        
+    </ul>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terraria Wiki - Guía del Aventurero</title>
+    <style>
+        /* Fuentes y Variables */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Metamorphous&family=Inter:wght@400;600&display=swap');
+        
+        /* IMPORTACIÓN DE LA FUENTE OFICIAL DE TERRARIA (ANDY BOLD) */
+        @font-face {
+            font-family: 'TerrariaFont';
+            src: url('https://db.onlinewebfonts.com/t/620b721869894f27329b35b6f00db103.woff2') format('woff2'),
+                 url('https://db.onlinewebfonts.com/t/620b721869894f27329b35b6f00db103.woff') format('woff');
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        :root {
+            --color-purpura: #c084fc;
+            --color-verde: #4ade80;
+            --color-sangre: #f87171;
+            --color-oro: #facc15;
+            --bg-cristal: rgba(10, 12, 18, 0.7); 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #f3f4f6;
+            overflow-x: hidden;
+            /* Tu imagen fija de fondo con una capa sutil de oscuridad */
+            background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.55)), 
+                        url('fondo.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        h2, h3 {
+            font-family: 'Metamorphous', serif;
+            letter-spacing: 1px;
+        }
+
+        /* Letras oficiales de Terraria con delineado negro */
+        .fuente-terraria {
+            font-family: 'TerrariaFont', 'Cinzel', serif;
+            font-size: 6.5rem;
+            color: #ffffff;
+            text-shadow: 
+                -3px -3px 0 #000,  
+                 3px -3px 0 #000,
+                -3px  3px 0 #000,
+                 3px  3px 0 #000,
+                 0px  5px 15px rgba(0, 0, 0, 0.9);
+            letter-spacing: 4px;
+        }
+
+        /* Botón Flotante */
+        .btn-inicio-flotante {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--color-oro), #ca8a04);
+            color: #000;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Metamorphous', serif;
+            font-size: 0.9rem;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border: 2px solid #fff;
+        }
+
+        .btn-inicio-flotante:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 30px rgba(234, 179, 8, 0.8);
+        }
+
+        /* Inicio */
+        #inicio {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .menu-rpg {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 600px;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .menu-rpg a {
+            background: var(--bg-cristal);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: #fff;
+            padding: 20px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-rpg a:hover {
+            border-color: var(--color-purpura);
+            background: rgba(139, 92, 246, 0.25);
+            text-shadow: 0 0 10px var(--color-purpura);
+            transform: scale(1.03);
+        }
+
+        /* Secciones y Efecto Desenfocado Traslúcido */
+        section.contenido {
+            min-height: 100vh;
+            padding: 100px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .wrapper {
+            background: var(--bg-cristal);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            max-width: 1100px;
+            width: 100%;
+            padding: 50px;
+            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.5);
+        }
+
+        .seccion-titulo {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+
+        #lore .seccion-titulo { color: var(--color-purpura); text-shadow: 0 0 15px rgba(168,85,247,0.4); }
+
+        .lore-box {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: justify;
+            color: #e5e7eb;
+        }
+        .lore-box p { margin-bottom: 20px; }
+
+        /* Jefes */
+        #jefes .seccion-titulo { color: var(--color-sangre); text-shadow: 0 0 15px rgba(239,68,68,0.4); }
+
+        .subtitulo-fase {
+            font-size: 1.8rem;
+            margin: 40px 0 20px 0;
+            color: #fff;
+            border-left: 5px solid var(--color-sangre);
+            padding-left: 15px;
+        }
+
+        .grid-jefes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .tarjeta-jefe {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .tarjeta-jefe:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-sangre);
+            background: rgba(239, 68, 68, 0.08);
+        }
+
+        .tarjeta-jefe h4 { color: var(--color-oro); font-size: 1.4rem; margin-bottom: 12px; }
+
+        /* Clases */
+        #clases .seccion-titulo { color: #f472b6; text-shadow: 0 0 15px rgba(244,114,182,0.4); }
+
+        .grid-clases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .tarjeta-clase {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .tarjeta-clase:hover {
+            transform: scale(1.03);
+            background: rgba(255, 255, 255, 0.07);
+        }
+        .tarjeta-clase h3 { margin-bottom: 15px; font-size: 1.5rem; }
+        .melee h3 { color: #f97316; }
+        .ranger h3 { color: #a3e635; }
+        .mage h3 { color: #38bdf8; }
+        .summoner h3 { color: #c084fc; }
+
+        /* Armas e Items */
+        #armas .seccion-titulo { color: var(--color-verde); text-shadow: 0 0 15px rgba(34,197,94,0.4); }
+
+        .item-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .item-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .item-box:hover {
+            border-color: var(--color-verde);
+            background: rgba(74, 222, 128, 0.04);
+        }
+
+        .item-box h3 { color: var(--color-oro); margin-bottom: 10px; }
+
+        @media (max-width: 768px) {
+            .fuente-terraria { font-size: 4rem; }
+            .menu-rpg { grid-template-columns: 1fr; }
+            .wrapper { padding: 25px; }
+            .seccion-titulo { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#inicio" class="btn-inicio-flotante">⚔ Volver al Menú</a>
+
+    <header id="inicio">
+        <h1 class="fuente-terraria">TERRARIA</h1>
+        <p style="font-size: 1.4rem; max-width: 600px; color: #e5e7eb; text-shadow: 0 2px 8px rgba(0,0,0,0.8); font-weight: 600;">Selecciona tu destino para explorar los secretos del mundo.</p>
+        
+        <nav class="menu-rpg">
+            <a href="#lore">📖 El Lore Ancestral</a>
+            <a href="#jefes">💀 Jefes Obligatorios</a>
+            <a href="#clases">🛡 Clases de Combate</a>
+            <a href="#armas">🗡 Equipamiento Épico</a>
+        </nav>
+    </header>
+
+    <section id="lore" class="contenido">
+        <div class="wrapper">
+            <h2 class="seccion-titulo">El Lore Ancestral</h2>
+            <div class="lore-box">
+                <p>El mundo de Terraria está regido por un delicado equilibrio balanceado por los Dioses. Sin embargo, fuerzas cósmicas corruptas buscan deformar esta realidad.</p>
+                <p>La <strong>Corrupción</strong> actúa como un cáncer conectado a una mente colmena que consume todo a su paso. El <strong>Carmesí</strong> es una superentidad de pura carne interconectada que busca asimilar toda la vida existente. </p>
+                <p>Cuando el equilibrio peligra, el propio mundo libera la <strong>Bendición</strong>, un anticuerpo extremista que purga tanto el mal como el bien. Tu misión como Terrariano es sobrevivir a estas fuerzas antes de que las deidades cósmicas como el <strong>Moon Lord</strong> reclamen el planeta.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="jefes" class="contenido">
+        <div class="wrapper">
+            <h2 class="seccion-titulo">Progresión de Jefes Obligatorios</h2>
+            
+            <h3 class="subtitulo-fase">Fase 1: Pre-Hardmode</h3>
+            <div class="grid-jefes">
+                <div class="tarjeta-jefe">
+                    <h4>1. Ojo de Cthulhu</h4>
+                    <p>El primer desafío real. Sirve para demostrar que estás listo para amenazas de gran escala.</p>
+                </div>
+                <div class="tarjeta-jefe">
+                    <h4>2. Devoramundos / Cerebro de Cthulhu</h4>
+                    <p>Depende de la maldad de tu mundo. Sus materiales te permiten forjar el primer pico capaz de minar minerales infernales.</p>
+                </div>
+                <div class="tarjeta-jefe">
+                    <h4>3. Skeletron</h4>
+                    <p>El anciano maldito custodia la Mazmorra. Derrotarlo te otorga acceso libre a sus peligrosos tesoros.</p>
+                </div>
+                <div class="tarjeta-jefe">
+                    <h4>4. El Muro de Carne</h4>
+                    <p>El jefe final de esta era. Al invocarlo en el inframundo y derrotarlo, liberas las almas antiguas desatando el <strong>Hardmode</strong>.</p>
+                </div>
+            </div>
+
+            <h3 class="subtitulo-fase">Fase 2: Hardmode (Modo Difícil)</h3>
+            <div class="grid-jefes">
+                <div class="tarjeta-jefe">
+                    <h4>5. Los Tres Jefes Mecánicos</h4>
+                    <p>Los Gemelos, El Destructor y Skeletron Prime. Versiones cibernéticas mejoradas que debes destruir para avanzar la tecnología del mundo.</p>
+                </div>
+                <div class="tarjeta-jefe">
+                    <h4>6. Plantera</h4>
+                    <p>Una enorme planta mutante que despierta en lo profundo de la Selva tras vencer a los mecánicos. Abre las puertas del Templo de la Selva.</p>
+                </div>
+                <div class="tarjeta-jefe">
+                    <h4>7. Golem</h4>
+                    <p>Un autómata ancestral atrapado en el templo de la jungla. Su núcleo activa los eventos cósmicos en la superficie.</p>
+                </div>
+                <div class="tarjeta-jefe">
+                    <h4>8. Cultista Lunático & Moon Lord</h4>
+                    <p>El Cultista inicia los Pilares Celestiales. Tras destruirlos, la deidad cósmica suprema y jefe final, <strong>Moon Lord</strong>, descenderá del espacio exterior.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="clases" class="contenido">
+        <div class="wrapper">
+            <h2 class="seccion-titulo">Clases de Combate</h2>
+            <div class="grid-clases">
+                <div class="tarjeta-clase melee">
+                    <h3>Guerrero</h3>
+                    <p>La defensa más alta. Se enfoca en el combate cuerpo a cuerpo y tanquear los golpes devastadores.</p>
+                </div>
+                <div class="tarjeta-clase ranger">
+                    <h3>Ranger</h3>
+                    <p>Especialista a distancia. Usa arcos y armas de fuego con munición especial para infligir daño crítico continuo.</p>
+                </div>
+                <div class="tarjeta-clase mage">
+                    <h3>Mago</h3>
+                    <p>Usa maná para canalizar hechizos destructivos. Su defensa es baja, pero su daño en área es inmenso.</p>
+                </div>
+                <div class="tarjeta-clase summoner">
+                    <h3>Invocador</h3>
+                    <p>Llama a súbditos y usa látigos. Mientras tus esbirros pelean por ti de forma automática, tú te enfocas en esquivar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="armas" class="contenido">
+        <div class="wrapper">
+            <h2 class="seccion-titulo">Equipamiento Definitivo</h2>
+            
+            <div class="item-container">
+                <div class="item-box">
+                    <h3>🗡 La Espada Zenith</h3>
+                    <p>El arma definitiva del juego. Requiere combinar 10 espadas distintas recolectadas a lo largo de toda tu aventura. Atraviesa paredes y destruye jefes en segundos.</p>
+                </div>
+
+                <div class="item-box">
+                    <h3>🛡 Armaduras de Fragmentos Celestiales</h3>
+                    <p>Forjadas con los materiales caídos de los pilares del espacio (Solar, Vórtice, Nebulosa y Polvo de Estrellas). Otorgan bonificaciones masivas únicas para cada clase.</p>
+                </div>
+
+                <div class="item-box">
+                    <h3>💍 Escudo de Ankh & Botas de Terraspark</h3>
+                    <p>Los accesorios de utilidad más importantes de construir. Te hacen inmune al retroceso, a casi todos los estados alterados negativos y te permiten caminar sobre agua y lava.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
